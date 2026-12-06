@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Friendly Dentist — Landing Page</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f1ea; }
@@ -28,6 +33,21 @@
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 30px !important; line-height: 36px !important; }
   }
+
+  /* Motion: dezente Hero-Deko-Drift (Mechanik inspiriert von zahnlounge.ch, eigene Form/Inhalte) */
+  @keyframes hero-drift { 0% { transform: translate(0px, 0px) rotate(0deg); } 100% { transform: translate(16px, -12px) rotate(1.5deg); } }
+  .hero-drift { position: absolute; z-index: 1; pointer-events: none; opacity: 0.08; animation: hero-drift 22s ease-in-out infinite alternate; }
+
+  /* Motion: endlos laufende Bilderreihe (reines CSS, Mechanik inspiriert von zahnlounge.ch) */
+  @keyframes marquee-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .marquee-band { width: 100%; overflow: hidden; }
+  .marquee-track { display: flex; gap: 32px; width: max-content; animation: marquee-left 48s linear infinite; }
+  .marquee-band:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track.slow { animation-duration: 70s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-drift, .marquee-track { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -40,6 +60,12 @@
 
     <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,23,15,0.85) 0%, rgba(26,23,15,0.62) 40%, rgba(26,23,15,0.22) 70%, rgba(26,23,15,0) 100%);"></div>
     <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,23,15,0.62) 0%, rgba(26,23,15,0.62) 22%, rgba(26,23,15,0) 36%, rgba(26,23,15,0) 60%, rgba(26,23,15,0.58) 100%);"></div>
+
+    <!-- Dezente Hero-Deko: kaum sichtbarer, endlos driftender Ring (Motion-Mechanik inspiriert von zahnlounge.ch) -->
+    <svg class="hero-drift" width="520" height="520" viewBox="0 0 520 520" fill="none" style="top: -12%; right: -6%;" aria-hidden="true">
+      <circle cx="260" cy="260" r="210" stroke="#ece1d7" stroke-width="1.5"></circle>
+      <circle cx="260" cy="260" r="150" stroke="#ece1d7" stroke-width="1.5"></circle>
+    </svg>
 
     <!-- Logo + full navigation, on the image -->
     <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
@@ -146,23 +172,43 @@
       </div>
       <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Einblicke in unsere Praxis</h2>
     </div>
-    <div class="grid-2col" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px;">
-      <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;">
-        <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Empfangsbereich der Praxis Friendly Dentist" style="width: 100%; height: 280px; object-fit: cover; border-radius: 16px; display: block;">
-        <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Der Empfang &mdash; der erste Eindruck z&auml;hlt.</figcaption>
-      </figure>
-      <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;">
-        <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="width: 100%; height: 280px; object-fit: cover; border-radius: 16px; display: block;">
-        <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Helle, ruhige Behandlungsr&auml;ume.</figcaption>
-      </figure>
-      <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;">
-        <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team-Raum der Praxis Friendly Dentist" style="width: 100%; height: 280px; object-fit: cover; border-radius: 16px; display: block;">
-        <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein Team, das f&uuml;r Sie da ist.</figcaption>
-      </figure>
-      <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;">
-        <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, Standort der Praxis Friendly Dentist" style="width: 100%; height: 280px; object-fit: cover; border-radius: 16px; display: block;">
-        <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Zentral gelegen im Jegi Center.</figcaption>
-      </figure>
+    <!-- Endlos-Scroll Fotoreihe (reines CSS, Mechanik inspiriert von zahnlounge.ch; Inhalte duplizieren sich f&uuml;r nahtlose Schleife) -->
+    <div class="marquee-band">
+      <div class="marquee-track">
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;">
+          <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Empfangsbereich der Praxis Friendly Dentist" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Der Empfang &mdash; der erste Eindruck z&auml;hlt.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;">
+          <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Helle, ruhige Behandlungsr&auml;ume.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;">
+          <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team-Raum der Praxis Friendly Dentist" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein Team, das f&uuml;r Sie da ist.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;">
+          <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, Standort der Praxis Friendly Dentist" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Zentral gelegen im Jegi Center.</figcaption>
+        </figure>
+        <!-- Duplikat der gleichen 4 Fotos f&uuml;r die nahtlose Endlosschleife (translateX 0 -&gt; -50%) -->
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;" aria-hidden="true">
+          <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Der Empfang &mdash; der erste Eindruck z&auml;hlt.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;" aria-hidden="true">
+          <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Helle, ruhige Behandlungsr&auml;ume.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;" aria-hidden="true">
+          <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein Team, das f&uuml;r Sie da ist.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 0 0 320px; display: flex; flex-direction: column; gap: 12px;" aria-hidden="true">
+          <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="" style="width: 320px; height: 240px; object-fit: cover; border-radius: 16px; display: block;">
+          <figcaption style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; font-style: italic; color: #5c4f3f;">Zentral gelegen im Jegi Center.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -250,6 +296,65 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
       <div style="width: 100%; height: 1px; background: #8f7a68;"></div>
+    </div>
+  </section>
+
+  <!-- 05 — Stimmen: laufendes Band mit echten Google-Rezensionen (Motion-Mechanik inspiriert von zahnlounge.ch, echte Texte von Google) -->
+  <section style="width: 100%; box-sizing: border-box; padding: 72px 0 88px; display: flex; flex-direction: column; gap: 40px; background: #f3dec4;">
+    <div style="padding: 0 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">05</span>
+        <span style="width: 28px; height: 1px; background: #8f7a68;"></span>
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5f2e;">Stimmen</span>
+      </div>
+      <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Was unsere Patientinnen und Patienten sagen</h2>
+      <a href="https://www.google.com/search?q=friendly+dentist+jegenstorf" target="_blank" style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #8a5f2e;">5.0 &middot; 8 Bewertungen auf Google &rarr;</a>
+    </div>
+
+    <div class="marquee-band">
+      <div class="marquee-track slow">
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Ich bin sehr zufrieden mit Dr. Pistea und dem gesamten Team. Sehr freundlich, kompetent und professionell. Man f&uuml;hlt sich von Anfang an gut aufgehoben und bestens betreut.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Visar Sadriu</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Absolut klasse! Er hat mir vorher alles genau und verst&auml;ndlich erkl&auml;rt und ist ein sehr angenehmer, sympathischer Arzt. Auch das gesamte Team ist extrem freundlich.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Jan Niklaus</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Ich kann diese Praxis bestens empfehlen. Das ganze Team ist freundlich und hilfsbereit, sehr ruhig, kompetent und erkl&auml;rt einem alles verst&auml;ndlich und nimmt sich Zeit daf&uuml;r.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Elisabeth Eberhart</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Sehr freundliche Angestellte und alles wird einem gut erkl&auml;rt (was gerade gemacht wird, R&ouml;ntgenbilder etc). Weiter so!&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Michael K&uuml;ng</span>
+        </div>
+        <!-- Duplikat der gleichen 4 Rezensionen f&uuml;r die nahtlose Endlosschleife -->
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;" aria-hidden="true">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Ich bin sehr zufrieden mit Dr. Pistea und dem gesamten Team. Sehr freundlich, kompetent und professionell. Man f&uuml;hlt sich von Anfang an gut aufgehoben und bestens betreut.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Visar Sadriu</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;" aria-hidden="true">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Absolut klasse! Er hat mir vorher alles genau und verst&auml;ndlich erkl&auml;rt und ist ein sehr angenehmer, sympathischer Arzt. Auch das gesamte Team ist extrem freundlich.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Jan Niklaus</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;" aria-hidden="true">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Ich kann diese Praxis bestens empfehlen. Das ganze Team ist freundlich und hilfsbereit, sehr ruhig, kompetent und erkl&auml;rt einem alles verst&auml;ndlich und nimmt sich Zeit daf&uuml;r.&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Elisabeth Eberhart</span>
+        </div>
+        <div style="flex: 0 0 380px; box-sizing: border-box; padding: 28px; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; gap: 14px;" aria-hidden="true">
+          <span style="color: #fbbc05; font-size: 15px; letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: #1a170f;">&laquo;Sehr freundliche Angestellte und alles wird einem gut erkl&auml;rt (was gerade gemacht wird, R&ouml;ntgenbilder etc). Weiter so!&raquo;</p>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5c4f3f;">Michael K&uuml;ng</span>
+        </div>
+      </div>
     </div>
   </section>
 

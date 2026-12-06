@@ -4,19 +4,24 @@ Statisches HTML/CSS-Beispiel eines Website-Designs für eine Zahnarztpraxis ("Fr
 
 ## Ansehen
 
-Einfach eine der HTML-Dateien im Browser öffnen, oder das Repo z. B. via GitHub Pages veröffentlichen (Settings → Pages → Branch `main`, Ordner `/`).
+Einfach eine der HTML-Dateien im Browser öffnen, oder das Repo veröffentlichen:
 
-- `index.html` — Startseite
-- `leistungen.html` — Leistungen
-- `team.html` — Team
-- `notfall.html` — Notfall
-- `kontakt.html` — Kontakt
-- `impressum.html` — Impressum
-- `datenschutz.html` — Datenschutz
+- **Vercel** (empfohlen): Repo in Vercel importieren, Framework-Preset "Other" lassen — kein Build-Schritt nötig, `vercel.json` ist bereits für saubere URLs konfiguriert (`/leistungen` statt `/leistungen.html` usw.).
+- **GitHub Pages**: Settings → Pages → Branch `main`, Ordner `/`.
+
+Seiten:
+
+- `index.html` — Startseite (`/`)
+- `leistungen.html` — Leistungen (`/leistungen`)
+- `team.html` — Team (`/team`)
+- `notfall.html` — Notfall (`/notfall`)
+- `kontakt.html` — Kontakt (`/kontakt`)
+- `impressum.html` — Impressum (`/impressum`)
+- `datenschutz.html` — Datenschutz (`/datenschutz`)
 
 ## Technik
 
-Reines HTML + CSS, keine Frameworks, keine Build-Schritte, keine Abhängigkeiten. Jede Seite ist eigenständig lauffähig.
+Reines HTML + CSS, keine Frameworks, keine Build-Schritte, keine Abhängigkeiten. Jede Seite ist eigenständig lauffähig. Enthält einige reine CSS-Motion-Elemente (dezente Hintergrund-Animation, endlos laufende Fotogalerie, laufendes Bewertungsband) — kein JavaScript-Framework nötig.
 
 ## Hinweis
 
