@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f1ea; }
+  body { margin: 0; font-family: 'Manrope', "Helvetica Neue", Arial, sans-serif; background: #f7f1ea; }
   h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   a { text-decoration: none; }
   a.cta:hover { opacity: 0.92; }
@@ -29,7 +29,7 @@
     .site-nav, .lang-switch, .nav-cta { display: none !important; }
     .hamburger-btn { display: flex !important; }
     .menu-toggle:checked ~ .mobile-nav-panel { display: flex !important; position: fixed !important; inset: 0 !important; z-index: 1000 !important; background: #1a170f !important; backdrop-filter: none !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 0 !important; padding: 24px !important; border: none !important; }
-    header, section, footer { padding-left: 24px !important; padding-right: 24px !important; }
+    header, section, footer, .hero-bar, .hero-headline, .narrow-pad { padding-left: 24px !important; padding-right: 24px !important; }
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 28px !important; line-height: 34px !important; }
   }
@@ -125,7 +125,7 @@
   <footer style="width: 100%; box-sizing: border-box; padding: 48px 64px 28px; display: flex; flex-direction: column; gap: 32px; background: #1a170f;">
     <div class="grid-3col" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px;">
       <div style="display: flex; flex-direction: column; gap: 12px; max-width: 260px;">
-        <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 44px; width: auto; display: block;">
+        <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 44px; width: 88px; display: block; align-self: flex-start; flex-shrink: 0;">
         <p style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 400; font-style: italic; color: #8f7a68;">Zahnmedizin mit W&auml;rme und Sorgfalt.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px;">

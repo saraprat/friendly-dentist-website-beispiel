@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f1ea; }
+  body { margin: 0; font-family: 'Manrope', "Helvetica Neue", Arial, sans-serif; background: #f7f1ea; }
   h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   a { text-decoration: none; }
   a.cta:hover { opacity: 0.92; }
@@ -29,7 +29,7 @@
     .site-nav, .lang-switch { display: none !important; }
     .hamburger-btn { display: flex !important; }
     .menu-toggle:checked ~ .mobile-nav-panel { display: flex !important; position: fixed !important; inset: 0 !important; z-index: 1000 !important; background: #1a170f !important; backdrop-filter: none !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 0 !important; padding: 24px !important; border: none !important; }
-    header, section, footer { padding-left: 24px !important; padding-right: 24px !important; }
+    header, section, footer, .hero-bar, .hero-headline, .narrow-pad { padding-left: 24px !important; padding-right: 24px !important; }
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 30px !important; line-height: 36px !important; }
   }
@@ -68,9 +68,9 @@
     </svg>
 
     <!-- Logo + full navigation, on the image -->
-    <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <div class="hero-bar" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
 
-      <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 80px; width: auto; display: block; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(26,23,15,0.55)) drop-shadow(0 0 10px rgba(26,23,15,0.4));">
+      <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 80px; width: 160px; display: block; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(26,23,15,0.55)) drop-shadow(0 0 10px rgba(26,23,15,0.4));">
 
       <div style="display: flex; align-items: center; gap: 32px;">
         <nav class="site-nav" style="display: flex; align-items: center; gap: 26px;">
@@ -113,7 +113,7 @@
     </nav>
 
     <!-- Headline block, bottom of the image -->
-    <div style="position: absolute; left: 0; bottom: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 0 64px 56px; display: flex; flex-direction: column; gap: 20px; max-width: 560px;">
+    <div class="hero-headline" style="position: absolute; left: 0; bottom: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 0 64px 56px; display: flex; flex-direction: column; gap: 20px; max-width: 560px;">
       <h1 class="hero-h1" style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 700; color: #ffffff;">Willkommen bei Friendly Dentist</h1>
       <p style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #ece1d7;">Zahnmedizin mit W&auml;rme und Sorgfalt — in einer Praxis, die sich anf&uuml;hlt wie zuhause.</p>
       <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #ece1d7;">Vom ersten Empfang bis zur Behandlung: pers&ouml;nliche Betreuung in ruhiger Atmosph&auml;re, f&uuml;r Gross und Klein.</p>
@@ -130,7 +130,7 @@
         <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #f3dec4;">Familienfreundlich</span>
       </div>
 
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bernstrasse+41,+3303+Jegenstorf&amp;query_place_id=ChIJURz3VRwwjkcRYz4l-LwtCmk" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; width: fit-content; margin-top: 14px; padding: 8px 14px; background: rgba(247,241,234,0.14); border: 1px solid rgba(247,241,234,0.35); border-radius: 999px;">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Friendly+Dentist+Jegenstorf&amp;query_place_id=ChIJURz3VRwwjkcRYz4l-LwtCmk" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; width: fit-content; margin-top: 14px; padding: 8px 14px; background: rgba(247,241,234,0.14); border: 1px solid rgba(247,241,234,0.35); border-radius: 999px;">
         <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.84-.07-1.46-.23-2.11H12v3.83h6.6c-.13 1.09-.86 2.74-2.47 3.85l-.02.15 3.59 2.78.25.02c2.28-2.1 3.57-5.2 3.57-8.52"></path><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.79-2.94c-1.02.71-2.38 1.2-4.16 1.2-3.18 0-5.87-2.1-6.83-4.99l-.14.01-3.73 2.89-.05.14C3.24 21.3 7.29 24 12 24"></path><path fill="#FBBC05" d="M5.17 14.37c-.25-.73-.4-1.51-.4-2.32 0-.81.15-1.59.39-2.32l-.01-.16-3.78-2.94-.12.06A11.94 11.94 0 0 0 0 12.05c0 1.93.47 3.76 1.29 5.36l3.88-3.04"></path><path fill="#EA4335" d="M12 4.75c2.26 0 3.78.97 4.65 1.79l3.39-3.31C17.95 1.19 15.24 0 12 0 7.29 0 3.24 2.7 1.29 6.64l3.88 3.02c.96-2.89 3.65-4.91 6.83-4.91"></path></svg>
         <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #f3dec4;">Bewertet auf Google</span>
         <span style="display: inline-flex; align-items: center; gap: 2px;">
@@ -301,7 +301,7 @@
 
   <!-- 05 — Stimmen: laufendes Band mit echten Google-Rezensionen (Motion-Mechanik inspiriert von zahnlounge.ch, echte Texte von Google) -->
   <section style="width: 100%; box-sizing: border-box; padding: 72px 0 88px; display: flex; flex-direction: column; gap: 40px; background: #f3dec4;">
-    <div style="padding: 0 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+    <div class="narrow-pad" style="padding: 0 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">05</span>
         <span style="width: 28px; height: 1px; background: #8f7a68;"></span>
@@ -374,7 +374,7 @@
   <footer style="width: 100%; box-sizing: border-box; padding: 48px 64px 28px; display: flex; flex-direction: column; gap: 32px; background: #1a170f;">
     <div class="grid-3col" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px;">
       <div style="display: flex; flex-direction: column; gap: 12px; max-width: 260px;">
-        <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 44px; width: auto; display: block;">
+        <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 44px; width: 88px; display: block; align-self: flex-start; flex-shrink: 0;">
         <p style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 400; font-style: italic; color: #8f7a68;">Zahnmedizin mit W&auml;rme und Sorgfalt.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
