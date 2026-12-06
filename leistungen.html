@@ -33,6 +33,19 @@
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 28px !important; line-height: 34px !important; }
   }
+
+  /* Leistungen: Zahnlounge-inspiriertes Tab-Filter (reines CSS, kein JavaScript) */
+  .tab-radio { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .tab-pill { cursor: pointer; display: inline-flex; align-items: center; padding: 11px 24px; border-radius: 999px; border: 1px solid #8f7a68; font-size: 13px; line-height: 18px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: #5c4f3f; background: #ffffff; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .tab-panel { display: none !important; }
+  #tab-gesund:checked ~ .tab-panels .panel-gesund,
+  #tab-erhalten:checked ~ .tab-panels .panel-erhalten,
+  #tab-schoen:checked ~ .tab-panels .panel-schoen,
+  #tab-schmerzen:checked ~ .tab-panels .panel-schmerzen { display: grid !important; }
+  #tab-gesund:checked ~ .tab-pills label[for="tab-gesund"],
+  #tab-erhalten:checked ~ .tab-pills label[for="tab-erhalten"],
+  #tab-schoen:checked ~ .tab-pills label[for="tab-schoen"],
+  #tab-schmerzen:checked ~ .tab-pills label[for="tab-schmerzen"] { background: #1a170f; color: #ffffff; border-color: #1a170f; }
 </style>
 </head>
 <body>
@@ -44,7 +57,7 @@
     <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
 
     <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,23,15,0.85) 0%, rgba(26,23,15,0.62) 40%, rgba(26,23,15,0.22) 70%, rgba(26,23,15,0) 100%);"></div>
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,23,15,0.62) 0%, rgba(26,23,15,0.62) 22%, rgba(26,23,15,0) 36%, rgba(26,23,15,0) 60%, rgba(26,23,15,0.58) 100%);"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(138,95,46,0.55) 0%, rgba(138,95,46,0.26) 22%, rgba(26,23,15,0) 36%, rgba(26,23,15,0) 60%, rgba(26,23,15,0.58) 100%);"></div>
 
     <!-- Logo + full navigation, on the image -->
     <div class="hero-bar" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
@@ -103,57 +116,137 @@
 
   </section>
 
-  <!-- Services grid -->
-  <section class="grid-3col" style="width: 100%; box-sizing: border-box; padding: 56px 64px 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+  <!-- Services: Zahnlounge-inspiriertes Tab-Filter mit den 4 Anliegen von der Startseite -->
+  <section style="width: 100%; box-sizing: border-box; padding: 64px 64px 24px; display: flex; flex-direction: column; gap: 16px; max-width: 680px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">04</span>
+      <span style="width: 28px; height: 1px; background: #8f7a68;"></span>
+      <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5f2e;">Leistungen im Detail</span>
+    </div>
+    <h2 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; color: #1a170f;">Vier Anliegen. Eine Praxis.</h2>
+    <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Was auch immer Sie zu uns f&uuml;hrt &mdash; w&auml;hlen Sie Ihr Anliegen und sehen Sie, wie wir Ihnen helfen.</p>
+  </section>
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5Z"></path><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7Z"></path></svg>
-      </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">Prophylaxe &amp; Hygiene</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Professionelle Zahnreinigung und individuelle Mundhygieneberatung f&uuml;r langfristige Zahngesundheit.</p>
+  <section style="width: 100%; box-sizing: border-box; padding: 8px 64px 64px; display: flex; flex-direction: column; gap: 40px;">
+
+    <input type="radio" id="tab-gesund" name="leistungen-tab" class="tab-radio" checked>
+    <input type="radio" id="tab-erhalten" name="leistungen-tab" class="tab-radio">
+    <input type="radio" id="tab-schoen" name="leistungen-tab" class="tab-radio">
+    <input type="radio" id="tab-schmerzen" name="leistungen-tab" class="tab-radio">
+
+    <div class="tab-pills" style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <label for="tab-gesund" class="tab-pill">Gesund bleiben</label>
+      <label for="tab-erhalten" class="tab-pill">Zahn erhalten</label>
+      <label for="tab-schoen" class="tab-pill">Nat&uuml;rlich sch&ouml;n</label>
+      <label for="tab-schmerzen" class="tab-pill">Schmerzen</label>
     </div>
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M8.5 9h.01"></path><path d="M15.5 9h.01"></path></svg>
-      </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">&Auml;sthetische Zahnmedizin</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Bleaching, Veneers und &auml;sthetische Korrekturen f&uuml;r Ihr perfektes L&auml;cheln.</p>
-    </div>
+    <div class="tab-panels">
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"></path><path d="M9 12l2 2 4-4"></path></svg>
+      <div class="tab-panel panel-gesund grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Gesund bleiben.</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Regelm&auml;ssige Kontrolle und Vorsorge, damit es gar nicht erst weh tut.</p>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5Z"></path><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7Z"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Prophylaxe &amp; Hygiene</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Professionelle Zahnreinigung und individuelle Mundhygieneberatung f&uuml;r langfristige Zahngesundheit.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-9C.8 8.1 2.2 4 6 4c2 0 3.3 1.1 4 2.2C10.7 5.1 12 4 14 4c3.8 0 5.2 4.1 3.5 8-2.5 4.65-9.5 9-9.5 9Z"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Kinderzahnmedizin</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Einf&uuml;hlsame Behandlung f&uuml;r die Kleinsten in kindgerechter Atmosph&auml;re.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Empfangsbereich der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">Zahnerhaltung</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Hochwertige F&uuml;llungen und Wurzelbehandlungen mit modernsten Techniken.</p>
-    </div>
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1 0-1.3-2-1.7-4-.3-1.3-.7-2-1.3-2s-1 .7-1.3 2c-.4 2-.7 4-1.7 4-1.5 0-2-3-2-6 0-1.5-1-2.5-1-5 0-3 2-5 4.5-5 1 0 1.8.4 2.5.4s1.5-.4 2.5-.4C15.5 5 17.5 7 17.5 10c0 2.5-1 3.5-1 5 0 3-.5 6-2 6Z"></path></svg>
+      <div class="tab-panel panel-erhalten grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Zahn erhalten.</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein eigener Zahn ist uns wichtig &mdash; wir pr&uuml;fen sorgf&auml;ltig alle Optionen.</p>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Zahnerhaltung</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Hochwertige F&uuml;llungen und Wurzelbehandlungen mit modernsten Techniken.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1 0-1.3-2-1.7-4-.3-1.3-.7-2-1.3-2s-1 .7-1.3 2c-.4 2-.7 4-1.7 4-1.5 0-2-3-2-6 0-1.5-1-2.5-1-5 0-3 2-5 4.5-5 1 0 1.8.4 2.5.4s1.5-.4 2.5-.4C15.5 5 17.5 7 17.5 10c0 2.5-1 3.5-1 5 0 3-.5 6-2 6Z"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Zahnersatz</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Kronen, Br&uuml;cken und Prothesen &mdash; individuell gefertigt f&uuml;r nat&uuml;rliche &Auml;sthetik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">Zahnersatz</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Kronen, Br&uuml;cken und Prothesen — individuell gefertigt f&uuml;r nat&uuml;rliche &Auml;sthetik.</p>
-    </div>
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-9C.8 8.1 2.2 4 6 4c2 0 3.3 1.1 4 2.2C10.7 5.1 12 4 14 4c3.8 0 5.2 4.1 3.5 8-2.5 4.65-9.5 9-9.5 9Z"></path></svg>
+      <div class="tab-panel panel-schoen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Nat&uuml;rlich sch&ouml;n.</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein L&auml;cheln, das zu Ihnen passt &mdash; ohne zu k&uuml;nstlich zu wirken. Wir beraten Sie ehrlich, welche L&ouml;sung wirklich zu Ihrem Gesicht und Ihren W&uuml;nschen passt.</p>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M8.5 9h.01"></path><path d="M15.5 9h.01"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">&Auml;sthetische Zahnmedizin</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Bleaching, Veneers und &auml;sthetische Korrekturen f&uuml;r Ihr perfektes L&auml;cheln.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team Room der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">Kinderzahnmedizin</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Einf&uuml;hlsame Behandlung f&uuml;r die Kleinsten in kindgerechter Atmosph&auml;re.</p>
-    </div>
 
-    <div style="box-sizing: border-box; padding: 24px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px; display: flex; flex-direction: column; gap: 14px;">
-      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+      <div class="tab-panel panel-schmerzen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Schmerzen.</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Es tut weh, und Sie brauchen heute jemanden, der hinschaut. Rufen Sie uns an &ndash; wir nehmen akute Schmerzen ernst und sind f&uuml;r Sie da.</p>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Angstpatienten</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Behutsame Behandlung mit viel Zeit und Verst&auml;ndnis f&uuml;r Ihre Bed&uuml;rfnisse.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ece1d7; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5f2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <h4 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; color: #1a170f; font-family: 'Manrope', sans-serif;">Zahnnotfall</h4>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #5c4f3f;">Akute Beschwerden? Auf unserer <a class="navlink" href="notfall.html" style="color: #8a5f2e; font-weight: 600; text-decoration: underline;">Notfallseite</a> finden Sie, wie Sie uns am schnellsten erreichen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, Standort der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
-      <h3 style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f;">Angstpatienten</h3>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Behutsame Behandlung mit viel Zeit und Verst&auml;ndnis f&uuml;r Ihre Bed&uuml;rfnisse.</p>
-    </div>
 
+    </div>
   </section>
 
   <!-- CTA band: dark, before footer (matches the Main-Seite) -->
