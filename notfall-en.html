@@ -38,25 +38,39 @@
 <body>
 <div style="width: 100%; box-sizing: border-box; background: #f7f1ea; display: flex; flex-direction: column;">
 
-  <!-- Header -->
-  <header style="width: 100%; box-sizing: border-box; padding: 20px 64px; display: flex; align-items: center; justify-content: space-between; background: #ece1d7; border-bottom: 1px solid #8f7a68; position: relative;">
-    <a href="index-en.html"><img src="f90d956949b63d95784c13fc302ba996.png" alt="Friendly Dentist" style="height: 48px; width: auto; display: block;"></a>
-    <div style="display: flex; align-items: center; gap: 32px;">
-      <nav class="site-nav" style="display: flex; align-items: center; gap: 26px;">
-        <a class="navlink" href="index-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #1a170f;">Home</a>
-        <a class="navlink" href="leistungen-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #1a170f;">Services</a>
-        <a class="navlink" href="team-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #1a170f;">Team</a>
-        <a class="navlink" href="notfall-en.html" style="font-size: 14px; line-height: 20px; font-weight: 700; color: #1a170f; text-decoration: underline;">Emergency</a>
-        <a class="navlink" href="kontakt-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #1a170f;">Contact</a>
-      </nav>
-      <div class="lang-switch" style="display: flex; align-items: center; background: #f7f1ea; border: 1px solid #8f7a68; border-radius: 999px; padding: 3px;">
-        <a href="notfall.html" style="display: inline-flex; align-items: center; padding: 6px 14px; color: #5c4f3f; font-size: 12px; line-height: 16px; font-weight: 500;">DE</a>
-        <span style="display: inline-flex; align-items: center; padding: 6px 14px; background: #1a170f; color: #ffffff; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 600;">EN</span>
+  <!-- Hero: full-bleed photo, logo and nav overlaid, like the other pages -->
+  <section style="position: relative; width: 100%; height: 420px; overflow: hidden;">
+
+    <img src="8f44dbb8953231d7be8cc217d37b4b81.jpg" alt="Modern treatment room at Friendly Dentist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,23,15,0.85) 0%, rgba(26,23,15,0.62) 40%, rgba(26,23,15,0.22) 70%, rgba(26,23,15,0) 100%);"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(138,95,46,0.55) 0%, rgba(138,95,46,0.26) 22%, rgba(26,23,15,0) 36%, rgba(26,23,15,0) 60%, rgba(26,23,15,0.58) 100%);"></div>
+
+    <!-- Logo + full navigation, on the image -->
+    <div class="hero-bar" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+
+      <img src="37c4a2b2998ebbda9141749e485df289.png" alt="Friendly Dentist" style="height: 80px; width: 160px; display: block; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(26,23,15,0.55)) drop-shadow(0 0 10px rgba(26,23,15,0.4));">
+
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <nav class="site-nav" style="display: flex; align-items: center; gap: 26px;">
+          <a class="navlink" href="index-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #ece1d7;">Home</a>
+          <a class="navlink" href="leistungen-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #ece1d7;">Services</a>
+          <a class="navlink" href="team-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #ece1d7;">Team</a>
+          <a class="navlink" href="notfall-en.html" style="font-size: 14px; line-height: 20px; font-weight: 700; color: #ece1d7; text-decoration: underline;">Emergency</a>
+          <a class="navlink" href="kontakt-en.html" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #ece1d7;">Contact</a>
+        </nav>
+
+        <div class="lang-switch" style="display: flex; align-items: center; background: rgba(247,241,234,0.14); border: 1px solid rgba(247,241,234,0.35); border-radius: 999px; padding: 3px; flex-shrink: 0;">
+          <a href="notfall.html" style="display: inline-flex; align-items: center; padding: 6px 14px; color: #ece1d7; font-size: 12px; line-height: 16px; font-weight: 500; text-decoration: none;">DE</a>
+          <span style="display: inline-flex; align-items: center; padding: 6px 14px; background: #1a170f; color: #ffffff; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 600;">EN</span>
+        </div>
+
+        <label for="menu-toggle-notfall" class="hamburger-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ece1d7" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </label>
       </div>
-      <label for="menu-toggle-notfall" class="hamburger-btn" aria-label="Open menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a170f" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-      </label>
     </div>
+
     <input type="checkbox" id="menu-toggle-notfall" class="menu-toggle">
     <nav class="mobile-nav-panel" style="position: fixed; inset: 0; z-index: 1000; box-sizing: border-box; padding: 24px; background: #1a170f; flex-direction: column; align-items: center; justify-content: center; gap: 0;">
       <label for="menu-toggle-notfall" class="mobile-nav-close" aria-label="Close menu" style="position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
@@ -76,16 +90,17 @@
       <a class="cta" href="kontakt-en.html" style="margin-top: 36px; display: inline-flex; align-items: center; padding: 14px 32px; background: #8a5f2e; color: #ffffff; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;">Book an appointment</a>
       <a href="tel:+41317620230" style="margin-top: 20px; font-size: 14px; line-height: 20px; font-weight: 500; color: #ece1d7; text-decoration: underline;">Call 031 762 02 30</a>
     </nav>
-  </header>
 
-  <!-- Intro, warm highlight -->
-  <section style="width: 100%; box-sizing: border-box; padding: 56px 64px; background: #f3dec4; display: flex; flex-direction: column; gap: 12px;">
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <span style="width: 28px; height: 1px; background: #8a5f2e;"></span>
-      <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5f2e;">In pain</span>
+    <!-- Headline block, bottom of the image -->
+    <div class="hero-headline" style="position: absolute; left: 0; bottom: 0; right: 0; z-index: 2; box-sizing: border-box; padding: 0 64px 40px; display: flex; flex-direction: column; gap: 12px; max-width: 560px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="width: 28px; height: 1px; background: rgba(236,225,215,0.5);"></span>
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #e7bc8b;">In pain</span>
+      </div>
+      <h1 class="hero-h1" style="margin: 0; font-size: 36px; line-height: 42px; font-weight: 700; color: #ffffff;">Dental Emergency</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 500; color: #ece1d7;">Stay calm &mdash; we&rsquo;re here for you. Here&rsquo;s the fastest way to reach us.</p>
     </div>
-    <h1 class="hero-h1" style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 700; color: #1a170f;">Dental Emergency</h1>
-    <p style="margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; color: #1a170f; max-width: 640px;">Stay calm &mdash; we&rsquo;re here for you. Here&rsquo;s the fastest way to reach us.</p>
+
   </section>
 
   <!-- Phone CTA -->
