@@ -33,6 +33,14 @@
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 28px !important; line-height: 34px !important; }
   }
+  .reveal { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none !important; opacity: 1 !important; }
+  }
 </style>
 </head>
 <body>
@@ -104,7 +112,7 @@
   </section>
 
   <!-- Praxisinhaber: grosses Profil, Zahnlounge-Stil -->
-  <section class="grid-2col" style="width: 100%; box-sizing: border-box; padding: 64px 64px 40px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center;">
+  <section class="grid-2col reveal" style="width: 100%; box-sizing: border-box; padding: 64px 64px 40px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center;">
 
     <img src="dfb49941494939181648cd7f5cfb2c13.jpg" alt="Dr. med. stom. Bogdan M. Pistea" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; display: block;">
 
@@ -124,7 +132,7 @@
   </section>
 
   <!-- Team: Raster, Zahnlounge-Stil -->
-  <section class="grid-3col" style="width: 100%; box-sizing: border-box; padding: 24px 64px 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;">
+  <section class="grid-3col reveal" style="width: 100%; box-sizing: border-box; padding: 24px 64px 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;">
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
       <img src="6658b06e744b4d9d95ce310b27b47e3f.jpg" alt="Teammitglied" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; display: block;">

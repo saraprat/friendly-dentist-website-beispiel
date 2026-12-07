@@ -33,6 +33,14 @@
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 28px !important; line-height: 34px !important; }
   }
+  .reveal { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none !important; opacity: 1 !important; }
+  }
 </style>
 </head>
 <body>
@@ -79,7 +87,7 @@
   </header>
 
   <!-- Intro -->
-  <section style="width: 100%; box-sizing: border-box; padding: 64px 64px 32px; display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 64px 64px 32px; display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
     <div style="display: flex; align-items: center; gap: 14px;">
       <span style="width: 28px; height: 1px; background: #8f7a68;"></span>
       <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5f2e;">Legal</span>
@@ -88,7 +96,7 @@
   </section>
 
   <!-- Inhalt -->
-  <section style="width: 100%; box-sizing: border-box; padding: 0 64px 64px; display: flex; flex-direction: column; gap: 32px; max-width: 760px;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 0 64px 64px; display: flex; flex-direction: column; gap: 32px; max-width: 760px;">
 
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; color: #1a170f;">Data Controller</h2>

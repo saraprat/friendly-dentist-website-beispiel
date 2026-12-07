@@ -46,8 +46,14 @@
   .marquee-track.slow { animation-duration: 70s; }
 
   @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none !important; opacity: 1 !important; }
     .hero-drift, .marquee-track { animation: none !important; }
   }
+  .reveal { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
@@ -147,7 +153,7 @@
   </section>
 
   <!-- 01 — Praxis: numbered eyebrow, two-column text + image (Dentry-inspired structure) -->
-  <section style="width: 100%; box-sizing: border-box; padding: 104px 64px 96px; display: flex; flex-direction: column; gap: 48px;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 104px 64px 96px; display: flex; flex-direction: column; gap: 48px;">
     <div class="grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center;">
       <div style="display: flex; flex-direction: column; gap: 20px;">
         <div style="display: flex; align-items: center; gap: 14px;">
@@ -163,7 +169,7 @@
   </section>
 
   <!-- 02 — Einblicke: curated practice photos with captions -->
-  <section style="width: 100%; box-sizing: border-box; padding: 0 64px 96px; display: flex; flex-direction: column; gap: 40px;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 0 64px 96px; display: flex; flex-direction: column; gap: 40px;">
     <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">02</span>
@@ -213,7 +219,7 @@
   </section>
 
   <!-- 03 — Was führt Sie zu uns?: Zahnlounge-inspired concern grid, linking to the real Leistungen/Notfall pages -->
-  <section style="width: 100%; box-sizing: border-box; padding: 0 64px 96px; display: flex; flex-direction: column; gap: 48px; background: #ece1d7;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 0 64px 96px; display: flex; flex-direction: column; gap: 48px; background: #ece1d7;">
     <div style="padding-top: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">03</span>
@@ -250,7 +256,7 @@
   </section>
 
   <!-- 04 — Leistungen: large clickable list (Dentry treatment-list pattern), linking into the real services -->
-  <section style="width: 100%; box-sizing: border-box; padding: 96px 64px 80px; display: flex; flex-direction: column; gap: 40px;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 96px 64px 80px; display: flex; flex-direction: column; gap: 40px;">
     <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; align-items: center; gap: 14px;">
@@ -300,7 +306,7 @@
   </section>
 
   <!-- 05 — Stimmen: laufendes Band mit echten Google-Rezensionen (Motion-Mechanik inspiriert von zahnlounge.ch, echte Texte von Google) -->
-  <section style="width: 100%; box-sizing: border-box; padding: 72px 0 88px; display: flex; flex-direction: column; gap: 40px; background: #f3dec4;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 72px 0 88px; display: flex; flex-direction: column; gap: 40px; background: #f3dec4;">
     <div class="narrow-pad" style="padding: 0 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">05</span>
@@ -359,7 +365,7 @@
   </section>
 
   <!-- CTA band: dark, before footer (Dentry "ready when you are" pattern) -->
-  <section style="width: 100%; box-sizing: border-box; padding: 56px 64px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; background: #1a170f;">
+  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 56px 64px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; background: #1a170f;">
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #ffffff;">Ready for your appointment?</h2>
       <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #ece1d7;">Calm, personal dental care is waiting for you.</p>
