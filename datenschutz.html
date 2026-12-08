@@ -33,13 +33,15 @@
     .grid-3col, .grid-2col { grid-template-columns: 1fr !important; }
     .hero-h1 { font-size: 28px !important; line-height: 34px !important; }
   }
-  .reveal { opacity: 1; }
+  .reveal, .reveal-text, .reveal-media { opacity: 1; }
   @supports (animation-timeline: view()) {
     .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .reveal-text { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0px entry 120px; }
+    .reveal-media { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 150px entry 270px; }
   }
   @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { animation: none !important; opacity: 1 !important; }
+    .reveal, .reveal-text, .reveal-media { animation: none !important; opacity: 1 !important; }
   }
 </style>
 </head>

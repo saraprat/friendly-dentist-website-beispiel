@@ -46,13 +46,15 @@
   #tab-erhalten:checked ~ .tab-pills label[for="tab-erhalten"],
   #tab-schoen:checked ~ .tab-pills label[for="tab-schoen"],
   #tab-schmerzen:checked ~ .tab-pills label[for="tab-schmerzen"] { background: #1a170f; color: #ffffff; border-color: #1a170f; }
-  .reveal { opacity: 1; }
+  .reveal, .reveal-text, .reveal-media { opacity: 1; }
   @supports (animation-timeline: view()) {
     .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .reveal-text { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0px entry 120px; }
+    .reveal-media { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 150px entry 270px; }
   }
   @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { animation: none !important; opacity: 1 !important; }
+    .reveal, .reveal-text, .reveal-media { animation: none !important; opacity: 1 !important; }
   }
 </style>
 </head>
@@ -135,7 +137,7 @@
     <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Whatever brings you to us &mdash; choose your concern and see how we can help.</p>
   </section>
 
-  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 8px 64px 64px; display: flex; flex-direction: column; gap: 40px;">
+  <section style="width: 100%; box-sizing: border-box; padding: 8px 64px 64px; display: flex; flex-direction: column; gap: 40px;">
 
     <input type="radio" id="tab-gesund" name="leistungen-tab" class="tab-radio" checked>
     <input type="radio" id="tab-erhalten" name="leistungen-tab" class="tab-radio">
@@ -152,7 +154,7 @@
     <div class="tab-panels">
 
       <div class="tab-panel panel-gesund grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Staying healthy.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Regular check-ups and prevention, so it never gets to hurt in the first place.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -176,11 +178,11 @@
             </div>
           </div>
         </div>
-        <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Reception area at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Reception area at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-erhalten grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Preserving your teeth.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Keeping your natural teeth matters to us &mdash; we carefully weigh every option.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -204,11 +206,11 @@
             </div>
           </div>
         </div>
-        <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Treatment room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Treatment room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-schoen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Naturally beautiful.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">A smile that suits you &mdash; without looking artificial. We&rsquo;ll give you an honest opinion on what really fits your face and your wishes.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -223,11 +225,11 @@
             </div>
           </div>
         </div>
-        <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-schmerzen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">In pain.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">It hurts, and you need someone to look at it today. Call us &ndash; we take acute pain seriously and we&rsquo;re here for you.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -251,7 +253,7 @@
             </div>
           </div>
         </div>
-        <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, location of the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, location of the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
     </div>

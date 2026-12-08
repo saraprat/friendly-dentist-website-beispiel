@@ -46,13 +46,15 @@
   #tab-erhalten:checked ~ .tab-pills label[for="tab-erhalten"],
   #tab-schoen:checked ~ .tab-pills label[for="tab-schoen"],
   #tab-schmerzen:checked ~ .tab-pills label[for="tab-schmerzen"] { background: #1a170f; color: #ffffff; border-color: #1a170f; }
-  .reveal { opacity: 1; }
+  .reveal, .reveal-text, .reveal-media { opacity: 1; }
   @supports (animation-timeline: view()) {
     .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .reveal-text { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0px entry 120px; }
+    .reveal-media { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 150px entry 270px; }
   }
   @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { animation: none !important; opacity: 1 !important; }
+    .reveal, .reveal-text, .reveal-media { animation: none !important; opacity: 1 !important; }
   }
 </style>
 </head>
@@ -135,7 +137,7 @@
     <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Was auch immer Sie zu uns f&uuml;hrt &mdash; w&auml;hlen Sie Ihr Anliegen und sehen Sie, wie wir Ihnen helfen.</p>
   </section>
 
-  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 8px 64px 64px; display: flex; flex-direction: column; gap: 40px;">
+  <section style="width: 100%; box-sizing: border-box; padding: 8px 64px 64px; display: flex; flex-direction: column; gap: 40px;">
 
     <input type="radio" id="tab-gesund" name="leistungen-tab" class="tab-radio" checked>
     <input type="radio" id="tab-erhalten" name="leistungen-tab" class="tab-radio">
@@ -152,7 +154,7 @@
     <div class="tab-panels">
 
       <div class="tab-panel panel-gesund grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Gesund bleiben.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Regelm&auml;ssige Kontrolle und Vorsorge, damit es gar nicht erst weh tut.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -176,11 +178,11 @@
             </div>
           </div>
         </div>
-        <img src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Empfangsbereich der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="78a7ba4441bb72923748030e56ee4508.jpg" alt="Empfangsbereich der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-erhalten grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Zahn erhalten.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein eigener Zahn ist uns wichtig &mdash; wir pr&uuml;fen sorgf&auml;ltig alle Optionen.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -204,11 +206,11 @@
             </div>
           </div>
         </div>
-        <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Behandlungszimmer der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-schoen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Nat&uuml;rlich sch&ouml;n.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Ein L&auml;cheln, das zu Ihnen passt &mdash; ohne zu k&uuml;nstlich zu wirken. Wir beraten Sie ehrlich, welche L&ouml;sung wirklich zu Ihrem Gesicht und Ihren W&uuml;nschen passt.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -223,11 +225,11 @@
             </div>
           </div>
         </div>
-        <img src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team Room der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="6b3bb7e1f4227ad5b666136a670f5b03.jpg" alt="Team Room der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
       <div class="tab-panel panel-schmerzen grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;">
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
           <h3 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Schmerzen.</h3>
           <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; font-style: italic; color: #5c4f3f;">Es tut weh, und Sie brauchen heute jemanden, der hinschaut. Rufen Sie uns an &ndash; wir nehmen akute Schmerzen ernst und sind f&uuml;r Sie da.</p>
           <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -251,7 +253,7 @@
             </div>
           </div>
         </div>
-        <img src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, Standort der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
+        <img class="reveal-media" src="e9f29a1aecfa7ecc2933ef9ca1f8d6a0.jpg" alt="Jegi Center Jegenstorf, Standort der Praxis Friendly Dentist" style="width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block;">
       </div>
 
     </div>

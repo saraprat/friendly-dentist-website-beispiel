@@ -46,12 +46,14 @@
   .marquee-track.slow { animation-duration: 70s; }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal { animation: none !important; opacity: 1 !important; }
+    .reveal, .reveal-text, .reveal-media { animation: none !important; opacity: 1 !important; }
     .hero-drift, .marquee-track { animation: none !important; }
   }
-  .reveal { opacity: 1; }
+  .reveal, .reveal-text, .reveal-media { opacity: 1; }
   @supports (animation-timeline: view()) {
     .reveal { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .reveal-text { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0px entry 120px; }
+    .reveal-media { opacity: 0; animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 150px entry 270px; }
   }
   @keyframes reveal-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 </style>
@@ -153,9 +155,9 @@
   </section>
 
   <!-- 01 — Praxis: numbered eyebrow, two-column text + image (Dentry-inspired structure) -->
-  <section class="reveal" style="width: 100%; box-sizing: border-box; padding: 104px 64px 96px; display: flex; flex-direction: column; gap: 48px;">
+  <section style="width: 100%; box-sizing: border-box; padding: 104px 64px 96px; display: flex; flex-direction: column; gap: 48px;">
     <div class="grid-2col" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center;">
-      <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="reveal-text" style="display: flex; flex-direction: column; gap: 20px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #8a5f2e;">01</span>
           <span style="width: 28px; height: 1px; background: #8f7a68;"></span>
@@ -164,7 +166,7 @@
         <h2 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; color: #1a170f; max-width: 460px;">A calm you can feel the moment you walk in</h2>
         <p style="margin: 0; font-size: 17px; line-height: 27px; font-weight: 400; color: #5c4f3f; max-width: 460px;">Modern technology in the background, personal care in the foreground. We take the time &mdash; for your questions, your treatment and your wellbeing.</p>
       </div>
-      <img src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Treatment room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 16px; display: block;">
+      <img class="reveal-media" src="93aabaf0c2f646780185df1584ca0314.jpg" alt="Treatment room at the Friendly Dentist practice" style="width: 100%; height: 360px; object-fit: cover; border-radius: 16px; display: block;">
     </div>
   </section>
 
