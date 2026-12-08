@@ -2,11 +2,30 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Friendly Dentist — Kontakt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt — Friendly Dentist AG Jegenstorf</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<meta name="description" content="Adresse, Telefon, Öffnungszeiten und Anfahrt zur Zahnarztpraxis Friendly Dentist AG in Jegenstorf.">
+<link rel="canonical" href="https://saraprat.github.io/friendly-dentist-website-beispiel/kontakt.html">
+<link rel="alternate" hreflang="de" href="https://saraprat.github.io/friendly-dentist-website-beispiel/kontakt.html">
+<link rel="alternate" hreflang="en" href="https://saraprat.github.io/friendly-dentist-website-beispiel/kontakt-en.html">
+<link rel="alternate" hreflang="x-default" href="https://saraprat.github.io/friendly-dentist-website-beispiel/kontakt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Dentist AG">
+<meta property="og:title" content="Kontakt — Friendly Dentist AG Jegenstorf">
+<meta property="og:description" content="Adresse, Telefon, Öffnungszeiten und Anfahrt zur Zahnarztpraxis Friendly Dentist AG in Jegenstorf.">
+<meta property="og:url" content="https://saraprat.github.io/friendly-dentist-website-beispiel/kontakt.html">
+<meta property="og:image" content="https://saraprat.github.io/friendly-dentist-website-beispiel/78a7ba4441bb72923748030e56ee4508.jpg">
+<meta property="og:locale" content="de_CH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kontakt — Friendly Dentist AG Jegenstorf">
+<meta name="twitter:description" content="Adresse, Telefon, Öffnungszeiten und Anfahrt zur Zahnarztpraxis Friendly Dentist AG in Jegenstorf.">
+<meta name="twitter:image" content="https://saraprat.github.io/friendly-dentist-website-beispiel/78a7ba4441bb72923748030e56ee4508.jpg">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -180,7 +199,7 @@
         <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; color: #1a170f;">Schreiben Sie uns</h2>
         <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: #5c4f3f;">Wir melden uns so schnell wie m&ouml;glich bei Ihnen.</p>
       </div>
-      <form style="display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px;">
+      <form id="kontakt-form" style="display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #ffffff; border: 1px solid #8f7a68; border-radius: 8px;">
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <label for="kontakt-name" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #1a170f;">Name</label>
           <input id="kontakt-name" type="text" placeholder="Ihr Name" style="box-sizing: border-box; width: 100%; padding: 10px 14px; border: 1px solid #8f7a68; border-radius: 8px; font-size: 16px; color: #1a170f; background: #f7f1ea;">
@@ -209,6 +228,23 @@
         </div>
         <button type="submit" style="align-self: flex-start; display: inline-flex; align-items: center; padding: 12px 24px; background: #8a5f2e; color: #ffffff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">Nachricht senden</button>
       </form>
+      <script>
+      (function () {
+        var form = document.getElementById('kontakt-form');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('kontakt-name').value.trim();
+          var email = document.getElementById('kontakt-email').value.trim();
+          var betreffEl = document.getElementById('kontakt-betreff');
+          var betreff = betreffEl.options[betreffEl.selectedIndex].text;
+          var nachricht = document.getElementById('kontakt-nachricht').value.trim();
+          var subject = encodeURIComponent('Kontaktanfrage: ' + betreff);
+          var body = encodeURIComponent('Name: ' + name + '\nE-Mail: ' + email + '\n\n' + nachricht);
+          window.location.href = 'mailto:info@friendlydentist.ch?subject=' + subject + '&body=' + body;
+        });
+      })();
+      </script>
     </div>
   </section>
 

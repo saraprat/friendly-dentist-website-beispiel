@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saraprat.github.io/friendly-dentist-website-beispiel/sitemap.xml
