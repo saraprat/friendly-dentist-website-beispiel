@@ -29,6 +29,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; font-family: 'Manrope', "Helvetica Neue", Arial, sans-serif; background: #f7f1ea; }
   h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   a { text-decoration: none; }
@@ -189,7 +190,29 @@
         <span style="font-size: 14px; line-height: 20px; font-weight: 400; color: #5c4f3f;">Jegenstorf train station (S-Bahn Bern S8, every 15 minutes to Bern; RegioExpress RE5 towards Solothurn) as well as the &laquo;Jegenstorf, Zentrum&raquo; bus stop (line 871).</span>
       </div>
     </div>
-    <iframe class="reveal-media" src="https://maps.google.com/maps?cid=8953545845068840822&amp;z=17&amp;output=embed" style="width: 100%; height: 280px; border-radius: 16px; border: 1px solid #8f7a68; display: block;" loading="lazy" title="Map: Friendly Dentist AG, Bernstrasse 41, 3303 Jegenstorf"></iframe>
+    <div id="map-placeholder" class="reveal-media" style="width: 100%; height: 280px; box-sizing: border-box; border-radius: 16px; border: 1px solid #8f7a68; background: #ece1d7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px;">
+      <p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: #5c4f3f; max-width: 360px;">Loading the map connects to Google's servers, which sets Google Maps cookies.</p>
+      <button type="button" id="map-load-btn" style="display: inline-flex; align-items: center; padding: 10px 22px; background: #8a5f2e; color: #ffffff; border: none; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;">Show map</button>
+    </div>
+    <script>
+    (function () {
+      var btn = document.getElementById('map-load-btn');
+      var placeholder = document.getElementById('map-placeholder');
+      if (!btn || !placeholder) return;
+      btn.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://maps.google.com/maps?cid=8953545845068840822&z=17&output=embed';
+        iframe.title = 'Map: Friendly Dentist AG, Bernstrasse 41, 3303 Jegenstorf';
+        iframe.style.width = '100%';
+        iframe.style.height = '280px';
+        iframe.style.borderRadius = '16px';
+        iframe.style.border = '1px solid #8f7a68';
+        iframe.style.display = 'block';
+        iframe.loading = 'lazy';
+        placeholder.replaceWith(iframe);
+      });
+    })();
+    </script>
   </section>
 
   <!-- Kontaktformular, ganz unten -->
